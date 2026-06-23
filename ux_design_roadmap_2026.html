@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2026 UX Design Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a1f4e;
+    --navy-light: #252b6b;
+    --green: #22c55e;
+    --green-bg: #dcfce7;
+    --green-border: #86efac;
+    --blue: #3b82f6;
+    --blue-bg: #dbeafe;
+    --blue-border: #93c5fd;
+    --purple: #8b5cf6;
+    --purple-bg: #ede9fe;
+    --purple-border: #c4b5fd;
+    --orange: #f97316;
+    --orange-bg: #fff7ed;
+    --orange-border: #fed7aa;
+    --red: #ef4444;
+    --teal: #14b8a6;
+    --teal-bg: #ccfbf1;
+    --pink: #ec4899;
+    --pink-bg: #fce7f3;
+    --yellow: #eab308;
+    --yellow-bg: #fef9c3;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --text: #1e293b;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-50);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── TOOLBAR ── */
+  #toolbar {
+    background: var(--navy);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+  }
+  #toolbar h1 { font-size: 15px; font-weight: 700; flex: 1; }
+  .tb-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .tb-btn:hover { background: rgba(255,255,255,0.22); }
+  .tb-btn.primary { background: var(--green); border-color: var(--green); color: #0f1f0f; }
+  .tb-btn.primary:hover { background: #16a34a; }
+  .tb-btn.danger { background: var(--red); border-color: var(--red); }
+
+  /* ── LEGEND ── */
+  #legend {
+    display: flex; gap: 20px; align-items: center;
+    padding: 10px 20px;
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--gray-600); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .leg-delivered { background: var(--green); }
+  .leg-planned { background: var(--blue); }
+  .leg-tbd { background: var(--purple); }
+
+  /* ── MAIN GRID ── */
+  #roadmap {
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .roadmap-header {
+    background: var(--navy);
+    color: white;
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 20px 24px;
+    margin-bottom: 0;
+  }
+  .roadmap-header h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .roadmap-header p { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+  .grid-wrapper {
+    background: white;
+    border-radius: 0 0 var(--radius) var(--radius);
+    border: 1px solid var(--gray-200);
+    border-top: none;
+    overflow: hidden;
+  }
+
+  /* Quarter header row */
+  .q-header-row {
+    display: grid;
+    grid-template-columns: 160px repeat(4, 1fr);
+    border-bottom: 2px solid var(--gray-200);
+  }
+  .q-header-cell {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    border-right: 1px solid var(--gray-200);
+  }
+  .q-header-cell:last-child { border-right: none; }
+  .q-header-cell .q-label { font-size: 11px; color: var(--gray-400); font-weight: 500; }
+  .q1-head { background: #eff6ff; color: var(--navy); }
+  .q2-head { background: #f0fdf4; color: #166534; }
+  .q3-head { background: #eff6ff; color: #1e40af; }
+  .q4-head { background: var(--purple-bg); color: #5b21b6; }
+  .th-head { background: var(--gray-50); }
+
+  /* Theme rows */
+  .theme-row {
+    display: grid;
+    grid-template-columns: 160px repeat(4, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 80px;
+  }
+  .theme-row:last-child { border-bottom: none; }
+
+  .theme-cell {
+    padding: 14px 12px;
+    border-right: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .theme-cell:last-child { border-right: none; }
+
+  /* Theme label cell */
+  .theme-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .theme-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .theme-name {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .theme-name:hover { text-decoration: underline; }
+  .theme-desc {
+    font-size: 10px;
+    color: var(--gray-400);
+    line-height: 1.4;
+  }
+  .theme-actions {
+    margin-top: 6px;
+    display: flex;
+    gap: 4px;
+  }
+  .tiny-btn {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--gray-300);
+    background: white;
+    cursor: pointer;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+  .tiny-btn:hover { background: var(--gray-100); }
+  .tiny-btn.red { color: var(--red); border-color: #fecaca; }
+  .tiny-btn.red:hover { background: #fef2f2; }
+
+  /* Task cards */
+  .task-card {
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    position: relative;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.1s;
+  }
+  .task-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .task-card:last-child { margin-bottom: 0; }
+
+  .task-card.delivered { background: var(--green-bg); border-color: var(--green-border); }
+  .task-card.planned { background: var(--blue-bg); border-color: var(--blue-border); }
+  .task-card.tbd { background: var(--purple-bg); border-color: var(--purple-border); }
+
+  .task-title { font-weight: 600; margin-bottom: 2px; color: var(--gray-800); }
+  .task-date { font-size: 10px; color: var(--gray-500); margin-bottom: 2px; }
+  .task-note { font-size: 10px; color: var(--gray-500); font-style: italic; }
+
+  .task-status-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 5px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+  .badge-delivered { background: var(--green); color: white; }
+  .badge-planned { background: var(--blue); color: white; }
+  .badge-tbd { background: var(--purple); color: white; }
+
+  .task-card-actions {
+    position: absolute; top: 5px; right: 5px;
+    display: none; gap: 3px;
+  }
+  .task-card:hover .task-card-actions { display: flex; }
+  .card-action-btn {
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    border: none;
+    background: rgba(255,255,255,0.85);
+    cursor: pointer;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .card-action-btn:hover { background: white; }
+
+  .add-task-btn {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 10px;
+    color: var(--gray-400);
+    background: none;
+    border: 1px dashed var(--gray-300);
+    border-radius: 6px;
+    padding: 5px 8px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 4px;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .add-task-btn:hover { color: var(--navy); border-color: var(--navy); background: var(--gray-50); }
+
+  /* TBD cell styling */
+  .tbd-cell {
+    background: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 4px,
+      rgba(139,92,246,0.04) 4px,
+      rgba(139,92,246,0.04) 8px
+    );
+  }
+  .tbd-placeholder {
+    color: var(--gray-400);
+    font-size: 11px;
+    text-align: center;
+    padding: 12px 8px;
+    border: 1px dashed var(--purple-border);
+    border-radius: 7px;
+    background: white;
+  }
+
+  /* FOOTER SECTION */
+  .footer-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 20px;
+    background: var(--gray-50);
+    border-top: 2px solid var(--gray-200);
+    margin-top: 0;
+  }
+  .footer-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid var(--gray-200);
+  }
+  .footer-card h4 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+  }
+  .footer-bullet {
+    display: flex; align-items: flex-start; gap: 6px;
+    font-size: 11px; color: var(--gray-700);
+    margin-bottom: 6px;
+  }
+  .footer-bullet::before { content: '•'; color: var(--navy); font-weight: 900; margin-top: 1px; }
+
+  /* ── MODAL ── */
+  #modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  #modal-overlay.open { display: flex; }
+  #modal {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    width: 440px;
+    max-width: 95vw;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  #modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--navy); }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-400); margin-bottom: 5px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--navy); }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+  .modal-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+  .modal-btn.cancel { background: var(--gray-100); color: var(--gray-700); }
+  .modal-btn.cancel:hover { background: var(--gray-200); }
+  .modal-btn.save { background: var(--navy); color: white; }
+  .modal-btn.save:hover { background: var(--navy-light); }
+  .modal-btn.delete { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
+  .modal-btn.delete:hover { background: #fee2e2; }
+
+  /* Theme color options */
+  .color-options { display: flex; gap: 8px; flex-wrap: wrap; }
+  .color-opt {
+    width: 28px; height: 28px; border-radius: 50%;
+    cursor: pointer; border: 3px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .color-opt.selected { border-color: var(--gray-800); }
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div id="toolbar">
+  <h1>🗺 2026 UX Design Roadmap — Live Editor</h1>
+  <button class="tb-btn" onclick="addTheme()">＋ Add Theme</button>
+  <button class="tb-btn primary" onclick="exportJSON()">⬇ Export JSON</button>
+  <button class="tb-btn" onclick="importJSON()">⬆ Import JSON</button>
+</div>
+
+<!-- LEGEND -->
+<div id="legend">
+  <div class="legend-item"><div class="legend-dot leg-delivered"></div>Delivered</div>
+  <div class="legend-item"><div class="legend-dot leg-planned"></div>Planned</div>
+  <div class="legend-item"><div class="legend-dot leg-tbd"></div>Q4 – To Be Defined</div>
+  <span style="font-size:11px;color:var(--gray-400);margin-left:auto;">Click any card or title to edit • Hover cards for quick actions</span>
+</div>
+
+<div id="roadmap"></div>
+
+<!-- MODAL -->
+<div id="modal-overlay">
+  <div id="modal">
+    <h3 id="modal-title">Edit Task</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────
+//  DATA MODEL
+// ─────────────────────────────────────────────────────────────────
+const THEMES = [
+  { id: 'ops', name: 'Operations Excellence', icon: '⚙️', color: '#f97316', desc: 'Streamlining workflows and improving operational efficiency' },
+  { id: 'oms', name: 'OMS Transformation', icon: '🔄', color: '#22c55e', desc: 'Building next-generation OMS experiences' },
+  { id: 'cs', name: 'Customer Service Experience', icon: '💬', color: '#3b82f6', desc: 'Improving CS-OPS collaboration and visibility' },
+  { id: 'florist', name: 'Florist App Experience', icon: '🌸', color: '#ec4899', desc: 'Empowering florist partners with better tools' },
+  { id: 'wms', name: 'Inventory & WMS', icon: '📦', color: '#14b8a6', desc: 'Enhancing inventory accuracy and traceability' },
+  { id: 'design', name: 'Design Foundation', icon: '🎨', color: '#8b5cf6', desc: 'Building a scalable and consistent design system' },
+  { id: 'research', name: 'Research & Process', icon: '🔍', color: '#eab308', desc: 'Driving insights, alignment and process maturity' },
+];
+
+const TASKS = {
+  ops: {
+    Q1: [
+      { id: 't1', title: 'A6 Card Enhancements', date: 'Dec – Jan', note: 'Delivered in short time (Dec 29 – Jan 11)', status: 'delivered' },
+      { id: 't2', title: 'Express Delivery Hub Changes', date: 'Q1', note: '', status: 'delivered' },
+      { id: 't3', title: 'Production System 2.0 Enhancements', date: 'Q1', note: '', status: 'delivered' },
+    ],
+    Q2: [
+      { id: 't4', title: 'Change Time Slots', date: 'Jan 27 – Feb 2', note: 'Delivered in 1 week', status: 'delivered' },
+      { id: 't5', title: 'Centralized Stock Categories', date: 'Feb 1 – Feb 2', note: 'Delivered in 1 day', status: 'delivered' },
+      { id: 't6', title: 'Add Bag Enhancement', date: 'Q2', note: '', status: 'delivered' },
+      { id: 't7', title: 'Dynamic Address Validation Engine', date: 'May 10 – May 13', note: '', status: 'delivered' },
+    ],
+    Q3: [
+      { id: 't8', title: 'Priority Engine', date: 'Jun 11, 14, 15', note: 'Completed in only 3 days', status: 'planned' },
+      { id: 't9', title: 'AI QC Scoring Model Integration with Florist App', date: 'Q3', note: '', status: 'planned' },
+      { id: 't10', title: 'Dynamic Inventory Transaction Reason Management', date: 'Q3', note: 'Spillover from Q2', status: 'planned' },
+    ],
+    Q4: [],
+  },
+  oms: {
+    Q1: [],
+    Q2: [
+      { id: 't11', title: 'Sherlock OMS Agent – Slice 1', date: 'Mar 2 – Apr 16', note: 'Delivered early before Apr 19 despite Ramadan & holidays', status: 'delivered' },
+    ],
+    Q3: [
+      { id: 't12', title: 'Sherlock OMS Agent – Slice 2', date: 'Q3', note: 'Upon grooming – UI updates may be required based on product evolution', status: 'planned' },
+    ],
+    Q4: [],
+  },
+  cs: {
+    Q1: [
+      { id: 't13', title: 'CS Dashboard', date: 'Jan 18 – Feb 14', note: 'Delivered in 4 weeks', status: 'delivered' },
+    ],
+    Q2: [
+      { id: 't14', title: 'Ticketing CS – OPS Revamp Phase 1', date: 'May 10 – May 20', note: 'Delivered in 10 days while onboarding dev team & supporting Sherlock', status: 'delivered' },
+    ],
+    Q3: [
+      { id: 't15', title: 'Ticketing CS – OPS Revamp Phase 2', date: 'Jun 16 – Jun 23', note: 'User interviews, workflow analysis and design iterations', status: 'planned' },
+    ],
+    Q4: [],
+  },
+  florist: {
+    Q1: [
+      { id: 't16', title: 'Website Flow Audit', date: 'Q1', note: '', status: 'delivered' },
+      { id: 't17', title: 'Delivery App Workflow Presentation', date: 'Q1', note: 'Delivered early in January', status: 'delivered' },
+    ],
+    Q2: [
+      { id: 't18', title: '3 Small Tickets – Florist App', date: 'Feb 16', note: 'Delivered in 1 day', status: 'delivered' },
+    ],
+    Q3: [
+      { id: 't19', title: 'Show Product Tier Tagging', date: 'Q3', note: '', status: 'planned' },
+      { id: 't20', title: 'Show Guideline Technique Video Link with every SKU', date: 'Q3', note: '', status: 'planned' },
+    ],
+    Q4: [],
+  },
+  wms: {
+    Q1: [],
+    Q2: [
+      { id: 't21', title: 'Daily Cycle Count (WMS) Web & Mobile', date: 'Feb 12 – Feb 19', note: 'Delivered in 1 week', status: 'delivered' },
+    ],
+    Q3: [
+      { id: 't22', title: 'Dynamic Inventory Transaction Reason Management', date: 'Q3', note: 'Spillover from Q2', status: 'planned' },
+    ],
+    Q4: [],
+  },
+  design: {
+    Q1: [],
+    Q2: [
+      { id: 't23', title: 'Operations Design System', date: 'Apr 14 – Apr 24', note: 'Delivered in 10 days while working in parallel on Sherlock', status: 'delivered' },
+    ],
+    Q3: [
+      { id: 't24', title: 'Design System Expansion & Adoption', date: 'Q3', note: '', status: 'planned' },
+    ],
+    Q4: [],
+  },
+  research: {
+    Q1: [
+      { id: 't25', title: 'User Research Support & Stakeholder Alignment', date: 'Jan – Mar', note: 'Ongoing support throughout H1', status: 'delivered' },
+    ],
+    Q2: [
+      { id: 't26', title: 'User Research Support & Stakeholder Alignment', date: 'Apr – Jun', note: 'Ongoing support throughout H1', status: 'delivered' },
+    ],
+    Q3: [
+      { id: 't27', title: 'Continuous Research & Experience Validation', date: 'Q3', note: '', status: 'planned' },
+    ],
+    Q4: [],
+  },
+};
+
+const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+const Q_LABELS = { Q1: 'JAN – MAR', Q2: 'APR – JUN', Q3: 'JUL – SEP', Q4: 'OCT – DEC' };
+let taskIdCounter = 100;
+
+// ─────────────────────────────────────────────────────────────────
+//  RENDER
+// ─────────────────────────────────────────────────────────────────
+function render() {
+  const container = document.getElementById('roadmap');
+  let html = `
+    <div class="roadmap-header">
+      <h2>2026 UX Design Roadmap</h2>
+      <p>Delivering operational excellence through intelligent systems, seamless experiences, and scalable design foundations.</p>
+    </div>
+    <div class="grid-wrapper">
+      <div class="q-header-row">
+        <div class="q-header-cell th-head">Strategic Themes</div>
+        <div class="q-header-cell q1-head">Q1 <span class="q-label">${Q_LABELS.Q1}</span></div>
+        <div class="q-header-cell q2-head">Q2 <span class="q-label">${Q_LABELS.Q2}</span></div>
+        <div class="q-header-cell q3-head">Q3 <span class="q-label">${Q_LABELS.Q3}</span></div>
+        <div class="q-header-cell q4-head">Q4 <span class="q-label">${Q_LABELS.Q4}</span></div>
+      </div>
+  `;
+
+  THEMES.forEach(theme => {
+    html += `<div class="theme-row" data-theme="${theme.id}">`;
+    // Theme label
+    html += `
+      <div class="theme-cell theme-label">
+        <div class="theme-icon" style="background:${theme.color}22;">${theme.icon}</div>
+        <div class="theme-name" style="color:${theme.color};" onclick="editTheme('${theme.id}')">${theme.name}</div>
+        <div class="theme-desc">${theme.desc}</div>
+        <div class="theme-actions">
+          <button class="tiny-btn" onclick="editTheme('${theme.id}')">✏️ Edit</button>
+          <button class="tiny-btn red" onclick="deleteTheme('${theme.id}')">✕</button>
+        </div>
+      </div>
+    `;
+    // Quarter cells
+    QUARTERS.forEach(q => {
+      const tasks = (TASKS[theme.id] && TASKS[theme.id][q]) || [];
+      const isTBD = q === 'Q4';
+      html += `<div class="theme-cell${isTBD ? ' tbd-cell' : ''}">`;
+
+      if (isTBD && tasks.length === 0) {
+        html += `<div class="tbd-placeholder">🔮 Q4 – To Be Defined<br/><small>Tasks will be added after prioritization</small></div>`;
+      }
+
+      tasks.forEach(task => {
+        const cls = task.status;
+        const badge = { delivered: 'badge-delivered', planned: 'badge-planned', tbd: 'badge-tbd' }[task.status];
+        const label = { delivered: '✓ Delivered', planned: '● Planned', tbd: '◎ TBD' }[task.status];
+        html += `
+          <div class="task-card ${cls}" onclick="editTask('${theme.id}','${q}','${task.id}')">
+            <div class="task-card-actions">
+              <button class="card-action-btn" title="Edit" onclick="event.stopPropagation();editTask('${theme.id}','${q}','${task.id}')">✏️</button>
+              <button class="card-action-btn" title="Delete" onclick="event.stopPropagation();deleteTask('${theme.id}','${q}','${task.id}')">✕</button>
+            </div>
+            <span class="task-status-badge ${badge}">${label}</span>
+            <div class="task-title">${task.title}</div>
+            ${task.date ? `<div class="task-date">📅 ${task.date}</div>` : ''}
+            ${task.note ? `<div class="task-note">${task.note}</div>` : ''}
+          </div>
+        `;
+      });
+
+      html += `<button class="add-task-btn" onclick="addTask('${theme.id}','${q}')">＋ Add task</button>`;
+      html += `</div>`;
+    });
+    html += `</div>`;
+  });
+
+  html += `</div>`; // grid-wrapper
+
+  // FOOTER
+  html += `
+    <div class="footer-section">
+      <div class="footer-card">
+        <h4>⏱ Timeline Highlights</h4>
+        <div class="footer-bullet">Multiple initiatives delivered in short time under tight timelines and parallel workload.</div>
+        <div class="footer-bullet">Demonstrated agility, ownership, and strong execution.</div>
+      </div>
+      <div class="footer-card">
+        <h4>ℹ️ About This Roadmap</h4>
+        <div class="footer-bullet">All items in Q1 & Q2 are already designed and delivered by my side.</div>
+        <div class="footer-bullet">Development is in progress.</div>
+        <div class="footer-bullet">Q3 tasks are confirmed based on current planning.</div>
+        <div class="footer-bullet">Q4 is under product planning and will be updated once tasks are defined.</div>
+      </div>
+      <div class="footer-card">
+        <h4>⚡ Impact & Contribution</h4>
+        <div class="footer-bullet">Delivered multiple initiatives in short timelines.</div>
+        <div class="footer-bullet">Managed parallel projects across OMS, WMS, CS & Operations.</div>
+        <div class="footer-bullet">Built design foundational for scale, efficiency and future empowerment.</div>
+      </div>
+    </div>
+  `;
+
+  container.innerHTML = html;
+}
+
+// ─────────────────────────────────────────────────────────────────
+//  MODAL HELPERS
+// ─────────────────────────────────────────────────────────────────
+function openModal(title, bodyHTML, actionsHTML) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  document.getElementById('modal-actions').innerHTML = actionsHTML;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+
+// ─────────────────────────────────────────────────────────────────
+//  TASK CRUD
+// ─────────────────────────────────────────────────────────────────
+function addTask(themeId, quarter) {
+  if (!TASKS[themeId]) TASKS[themeId] = { Q1: [], Q2: [], Q3: [], Q4: [] };
+  if (!TASKS[themeId][quarter]) TASKS[themeId][quarter] = [];
+
+  const body = `
+    <div class="form-group"><label>Task Title</label><input id="f-title" placeholder="e.g. New Feature Design"/></div>
+    <div class="form-group"><label>Date / Duration</label><input id="f-date" placeholder="e.g. Jul 1 – Jul 15"/></div>
+    <div class="form-group"><label>Note</label><textarea id="f-note" placeholder="Optional note or context"></textarea></div>
+    <div class="form-group"><label>Status</label>
+      <select id="f-status">
+        <option value="delivered">✓ Delivered</option>
+        <option value="planned" selected>● Planned</option>
+        <option value="tbd">◎ To Be Defined</option>
+      </select>
+    </div>
+  `;
+  const actions = `
+    <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+    <button class="modal-btn save" onclick="saveNewTask('${themeId}','${quarter}')">Add Task</button>
+  `;
+  openModal(`Add Task to ${themeId.toUpperCase()} – ${quarter}`, body, actions);
+}
+
+function saveNewTask(themeId, quarter) {
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) { alert('Please enter a task title.'); return; }
+  const task = {
+    id: 't' + (++taskIdCounter),
+    title,
+    date: document.getElementById('f-date').value.trim(),
+    note: document.getElementById('f-note').value.trim(),
+    status: document.getElementById('f-status').value,
+  };
+  TASKS[themeId][quarter].push(task);
+  closeModal();
+  render();
+}
+
+function editTask(themeId, quarter, taskId) {
+  const arr = TASKS[themeId][quarter];
+  const idx = arr.findIndex(t => t.id === taskId);
+  if (idx < 0) return;
+  const task = arr[idx];
+
+  const allQuarters = QUARTERS.map(q => `<option value="${q}"${q===quarter?' selected':''}>${q}</option>`).join('');
+  const allThemes = THEMES.map(th => `<option value="${th.id}"${th.id===themeId?' selected':''}>${th.name}</option>`).join('');
+
+  const body = `
+    <div class="form-group"><label>Task Title</label><input id="f-title" value="${esc(task.title)}"/></div>
+    <div class="form-group"><label>Date / Duration</label><input id="f-date" value="${esc(task.date)}"/></div>
+    <div class="form-group"><label>Note</label><textarea id="f-note">${esc(task.note)}</textarea></div>
+    <div class="form-group"><label>Status</label>
+      <select id="f-status">
+        <option value="delivered"${task.status==='delivered'?' selected':''}>✓ Delivered</option>
+        <option value="planned"${task.status==='planned'?' selected':''}>● Planned</option>
+        <option value="tbd"${task.status==='tbd'?' selected':''}>◎ To Be Defined</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Move to Theme</label><select id="f-theme">${allThemes}</select></div>
+    <div class="form-group"><label>Move to Quarter</label><select id="f-quarter">${allQuarters}</select></div>
+  `;
+  const actions = `
+    <button class="modal-btn delete" onclick="deleteTask('${themeId}','${quarter}','${taskId}');closeModal()">Delete</button>
+    <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+    <button class="modal-btn save" onclick="saveEditTask('${themeId}','${quarter}','${taskId}')">Save</button>
+  `;
+  openModal('Edit Task', body, actions);
+}
+
+function saveEditTask(origTheme, origQ, taskId) {
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) { alert('Please enter a task title.'); return; }
+  const newTheme = document.getElementById('f-theme').value;
+  const newQ = document.getElementById('f-quarter').value;
+
+  // Remove from original
+  TASKS[origTheme][origQ] = TASKS[origTheme][origQ].filter(t => t.id !== taskId);
+
+  // Ensure target exists
+  if (!TASKS[newTheme]) TASKS[newTheme] = { Q1:[], Q2:[], Q3:[], Q4:[] };
+  if (!TASKS[newTheme][newQ]) TASKS[newTheme][newQ] = [];
+
+  TASKS[newTheme][newQ].push({
+    id: taskId,
+    title,
+    date: document.getElementById('f-date').value.trim(),
+    note: document.getElementById('f-note').value.trim(),
+    status: document.getElementById('f-status').value,
+  });
+  closeModal();
+  render();
+}
+
+function deleteTask(themeId, quarter, taskId) {
+  if (!confirm('Delete this task?')) return;
+  TASKS[themeId][quarter] = TASKS[themeId][quarter].filter(t => t.id !== taskId);
+  render();
+}
+
+// ─────────────────────────────────────────────────────────────────
+//  THEME CRUD
+// ─────────────────────────────────────────────────────────────────
+const COLORS = ['#f97316','#22c55e','#3b82f6','#ec4899','#14b8a6','#8b5cf6','#eab308','#ef4444','#06b6d4','#a855f7'];
+
+function addTheme() {
+  const body = `
+    <div class="form-group"><label>Theme Name</label><input id="f-name" placeholder="e.g. Mobile Experience"/></div>
+    <div class="form-group"><label>Description</label><input id="f-desc" placeholder="Short description"/></div>
+    <div class="form-group"><label>Icon (emoji)</label><input id="f-icon" value="🚀" style="width:80px"/></div>
+    <div class="form-group"><label>Color</label>
+      <div class="color-options" id="color-opts">
+        ${COLORS.map((c,i) => `<div class="color-opt${i===0?' selected':''}" style="background:${c}" data-color="${c}" onclick="selectColor(this)"></div>`).join('')}
+      </div>
+      <input id="f-color" type="hidden" value="${COLORS[0]}"/>
+    </div>
+  `;
+  const actions = `
+    <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+    <button class="modal-btn save" onclick="saveNewTheme()">Add Theme</button>
+  `;
+  openModal('Add New Theme', body, actions);
+}
+
+function selectColor(el) {
+  document.querySelectorAll('.color-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('f-color').value = el.dataset.color;
+}
+
+function saveNewTheme() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('Please enter a theme name.'); return; }
+  const id = 'theme_' + Date.now();
+  THEMES.push({
+    id, name,
+    icon: document.getElementById('f-icon').value || '🔷',
+    color: document.getElementById('f-color').value,
+    desc: document.getElementById('f-desc').value.trim(),
+  });
+  TASKS[id] = { Q1:[], Q2:[], Q3:[], Q4:[] };
+  closeModal();
+  render();
+}
+
+function editTheme(themeId) {
+  const theme = THEMES.find(t => t.id === themeId);
+  if (!theme) return;
+  const body = `
+    <div class="form-group"><label>Theme Name</label><input id="f-name" value="${esc(theme.name)}"/></div>
+    <div class="form-group"><label>Description</label><input id="f-desc" value="${esc(theme.desc)}"/></div>
+    <div class="form-group"><label>Icon (emoji)</label><input id="f-icon" value="${esc(theme.icon)}" style="width:80px"/></div>
+    <div class="form-group"><label>Color</label>
+      <div class="color-options" id="color-opts">
+        ${COLORS.map(c => `<div class="color-opt${c===theme.color?' selected':''}" style="background:${c}" data-color="${c}" onclick="selectColor(this)"></div>`).join('')}
+      </div>
+      <input id="f-color" type="hidden" value="${theme.color}"/>
+    </div>
+  `;
+  const actions = `
+    <button class="modal-btn delete" onclick="deleteTheme('${themeId}');closeModal()">Delete Theme</button>
+    <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+    <button class="modal-btn save" onclick="saveEditTheme('${themeId}')">Save</button>
+  `;
+  openModal('Edit Theme', body, actions);
+}
+
+function saveEditTheme(themeId) {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('Please enter a theme name.'); return; }
+  const theme = THEMES.find(t => t.id === themeId);
+  theme.name = name;
+  theme.desc = document.getElementById('f-desc').value.trim();
+  theme.icon = document.getElementById('f-icon').value || '🔷';
+  theme.color = document.getElementById('f-color').value;
+  closeModal();
+  render();
+}
+
+function deleteTheme(themeId) {
+  if (!confirm('Delete this entire theme and all its tasks?')) return;
+  const idx = THEMES.findIndex(t => t.id === themeId);
+  if (idx >= 0) THEMES.splice(idx, 1);
+  delete TASKS[themeId];
+  closeModal();
+  render();
+}
+
+// ─────────────────────────────────────────────────────────────────
+//  EXPORT / IMPORT
+// ─────────────────────────────────────────────────────────────────
+function exportJSON() {
+  const data = JSON.stringify({ themes: THEMES, tasks: TASKS }, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'roadmap-2026.json';
+  a.click();
+}
+
+function importJSON() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.themes) { THEMES.length = 0; data.themes.forEach(t => THEMES.push(t)); }
+        if (data.tasks) { Object.keys(TASKS).forEach(k => delete TASKS[k]); Object.assign(TASKS, data.tasks); }
+        render();
+      } catch { alert('Invalid JSON file.'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ─────────────────────────────────────────────────────────────────
+//  UTILS
+// ─────────────────────────────────────────────────────────────────
+function esc(str = '') {
+  return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ─────────────────────────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
